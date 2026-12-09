@@ -5,8 +5,10 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-    DOCKER = 'C:\\Users\\Ananya MV\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
-    PYTHON = 'C:\\Users\\Ananya MV\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe'
+
+        DOCKER = 'C:\\Users\\Ananya MV\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+
+        PYTHON = 'C:\\Program Files\\Python314\\python.exe'
     }
 
     stages {
@@ -20,7 +22,6 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo "Running Python Application..."
-
                 bat "\"${PYTHON}\" app.py"
             }
         }
@@ -28,7 +29,6 @@ pipeline {
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo "Building Docker Image..."
-
                 bat "\"${DOCKER}\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
@@ -60,3 +60,4 @@ pipeline {
         }
     }
 }
+
