@@ -1,6 +1,6 @@
 Pulling and Docker Registry
 ------------------------------------------------------------
-docker run -d -p 5000:5000 --restart=always --name local-registry registry:3
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
 
 Check the iamge is pushed in to the Registry
 --------------------------------------------------------
